@@ -65,6 +65,23 @@
     window.speechSynthesis.onvoiceschanged = loadVoices;
   }
 
+  // macOS/iOS에는 "Zarvox", "Bad News"처럼 lang이 en-US인 장난스러운 로봇 음성도 섞여 있어
+  // 무작위로 고르면 이상하게 들릴 수 있다. 자연스러운 음성을 우선하고 로봇 음성은 제외한다.
+  const NOVELTY_VOICE_RE = /Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Wobble|Zarvox|Trinoids|Whisper|Deranged|Hysterical|Pipe Organ|Organ|Jester|Superstar|Good News|Junior|Kathy|Fred|Ralph|Rocko|Sandy/i;
+  const PREFERRED_VOICE_RE = /Samantha|Google US English|Ava|Zoe|Allison|Susan|Microsoft (Aria|Jenny|Guy|Emma)/i;
+
+  function pickVoice() {
+    const enVoices = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith('en'));
+    if (!enVoices.length) return null;
+    const preferred = enVoices.find((v) => PREFERRED_VOICE_RE.test(v.name));
+    if (preferred) return preferred;
+    const usClean = enVoices.filter((v) => v.lang.toLowerCase() === 'en-us' && !NOVELTY_VOICE_RE.test(v.name));
+    if (usClean.length) return usClean[0];
+    const clean = enVoices.filter((v) => !NOVELTY_VOICE_RE.test(v.name));
+    if (clean.length) return clean[0];
+    return enVoices[0];
+  }
+
   function speak(text) {
     if (!window.speechSynthesis) {
       alert('이 브라우저는 음성 재생을 지원하지 않아요.');
@@ -72,12 +89,14 @@
     }
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = 'en-US';
     utter.rate = 0.92;
-    const preferred = voices.find((v) => v.lang === 'en-US' && /female|samantha|google us/i.test(v.name));
-    const fallback = voices.find((v) => v.lang === 'en-US');
-    if (preferred) utter.voice = preferred;
-    else if (fallback) utter.voice = fallback;
+    const voice = pickVoice();
+    if (voice) {
+      utter.voice = voice;
+      utter.lang = voice.lang;
+    } else {
+      utter.lang = 'en-US';
+    }
     window.speechSynthesis.speak(utter);
   }
 
