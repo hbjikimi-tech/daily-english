@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>생활영어 - 매일 한마디</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗣️</text></svg>">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app">
+
+  <header class="topbar">
+    <h1>🗣️ 생활영어</h1>
+    <div class="streak" id="streak-badge">🔥 0일</div>
+  </header>
+
+  <main>
+
+    <!-- 홈 -->
+    <section class="view" id="view-home">
+      <div class="today-card">
+        <div class="label">오늘의 한마디</div>
+        <div class="ko" id="today-ko">-</div>
+        <div class="en" id="today-en">-</div>
+        <div class="actions">
+          <button class="btn btn-light" id="today-speak">🔊 발음 듣기</button>
+          <button class="btn btn-white" id="today-learned">✓ 오늘 학습 완료</button>
+        </div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="num" id="stat-learned">0</div>
+          <div class="lbl">학습한 표현</div>
+        </div>
+        <div class="stat-box">
+          <div class="num" id="stat-total">100</div>
+          <div class="lbl">전체 표현</div>
+        </div>
+        <div class="stat-box">
+          <div class="num" id="stat-streak">0</div>
+          <div class="lbl">연속 학습일</div>
+        </div>
+      </div>
+
+      <div class="section-title">상황별로 둘러보기</div>
+      <div class="cat-grid" id="home-cat-grid"></div>
+    </section>
+
+    <!-- 카테고리 목록 -->
+    <section class="view" id="view-categories">
+      <div class="section-title">상황별 표현</div>
+      <div class="cat-grid" id="cat-grid"></div>
+    </section>
+
+    <!-- 카테고리 상세(표현 리스트) -->
+    <section class="view" id="view-detail">
+      <div class="back-row">
+        <button class="back-btn" id="detail-back">←</button>
+        <h2 id="detail-title">카테고리</h2>
+      </div>
+      <div id="detail-list"></div>
+    </section>
+
+    <!-- 플래시카드 -->
+    <section class="view" id="view-flashcards">
+      <div class="section-title">플래시카드</div>
+      <div class="fc-header">
+        <select id="fc-category"></select>
+        <button class="btn btn-outline" id="fc-shuffle">🔀 섞기</button>
+      </div>
+      <div class="fc-progress" id="fc-progress">0 / 0</div>
+      <div class="flashcard" id="fc-card">
+        <div class="face-label" id="fc-face-label">한국어</div>
+        <div class="face-text" id="fc-face-text">-</div>
+        <div class="hint">카드를 탭하면 뒤집혀요</div>
+      </div>
+      <div class="fc-controls">
+        <button class="btn btn-outline" id="fc-prev">◀ 이전</button>
+        <button class="btn btn-outline" id="fc-speak">🔊 발음</button>
+        <button class="btn btn-outline" id="fc-next">다음 ▶</button>
+      </div>
+      <button class="btn btn-primary btn-block" id="fc-learned">✓ 이 표현 학습 완료로 표시</button>
+    </section>
+
+    <!-- 퀴즈 -->
+    <section class="view" id="view-quiz">
+      <div id="quiz-setup">
+        <div class="section-title">퀴즈로 복습하기</div>
+        <div class="card">
+          <div style="margin-bottom:12px;font-size:13px;color:var(--text-soft);font-weight:600;">범위 선택</div>
+          <select id="quiz-category" style="width:100%;margin-bottom:14px;"></select>
+          <button class="btn btn-primary btn-block" id="quiz-start">퀴즈 시작 (10문제)</button>
+        </div>
+      </div>
+
+      <div id="quiz-play" style="display:none;">
+        <div class="quiz-progress" id="quiz-progress">1 / 10</div>
+        <div class="quiz-question">
+          <div class="qlabel">이 표현을 영어로 하면?</div>
+          <div class="qtext" id="quiz-qtext">-</div>
+        </div>
+        <div class="quiz-options" id="quiz-options"></div>
+      </div>
+
+      <div id="quiz-result" style="display:none;">
+        <div class="quiz-result">
+          <div class="big-num" id="quiz-score">0 / 10</div>
+          <div class="sub">정답률</div>
+          <button class="btn btn-primary btn-block" id="quiz-retry">다시 풀기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 기록 -->
+    <section class="view" id="view-stats">
+      <div class="section-title">학습 기록</div>
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="num" id="stats-learned">0</div>
+          <div class="lbl">학습한 표현</div>
+        </div>
+        <div class="stat-box">
+          <div class="num" id="stats-streak">0</div>
+          <div class="lbl">연속 학습일</div>
+        </div>
+        <div class="stat-box">
+          <div class="num" id="stats-quiz-acc">-</div>
+          <div class="lbl">퀴즈 정답률</div>
+        </div>
+      </div>
+      <div class="section-title">카테고리별 진도</div>
+      <div class="card" id="stats-cat-list"></div>
+    </section>
+
+  </main>
+
+  <nav class="bottom-nav">
+    <button data-view="home" class="active"><span class="nav-icon">🏠</span>홈</button>
+    <button data-view="categories"><span class="nav-icon">📚</span>학습</button>
+    <button data-view="flashcards"><span class="nav-icon">🃏</span>카드</button>
+    <button data-view="quiz"><span class="nav-icon">✏️</span>퀴즈</button>
+    <button data-view="stats"><span class="nav-icon">📊</span>기록</button>
+  </nav>
+
+</div>
+
+<script src="data/phrases.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
