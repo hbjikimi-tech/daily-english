@@ -89,7 +89,7 @@
     }
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(text);
-    utter.rate = 0.92;
+    utter.rate = 1;
     const voice = pickVoice();
     if (voice) {
       utter.voice = voice;
